@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MoodTunes - Your Mood-Based Music Player</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" type="image/x-icon" href="logo.png">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <i class="fas fa-music"></i>
+                <span>MoodTunes</span>
+            </div>
+            <div class="auth-section">
+                <span id="welcomeMessage" class="welcome-message"></span>
+                <div class="auth-buttons">
+                    <button class="logout-btn" id="logoutBtn">
+                        <i class="fas fa-sign-out-alt"></i>
+                        Logout
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <section class="welcome-section">
+            <h1>How are you feeling today?</h1>
+            <p>Select your mood and we'll play the perfect music for you. Connect with Spotify to access your playlists.</p>
+        </section>
+
+        <section class="mood-selection">
+            <h2>Select Your Mood</h2>
+            <div class="moods-grid">
+                <div class="mood-card active" data-mood="happy">
+                    <div class="mood-icon">😊</div>
+                    <h3>Happy</h3>
+                    <p>Upbeat and cheerful tunes</p>
+                </div>
+                <div class="mood-card" data-mood="sad">
+                    <div class="mood-icon">😢</div>
+                    <h3>Sad</h3>
+                    <p>Comforting and emotional songs</p>
+                </div>
+                <div class="mood-card" data-mood="energetic">
+                    <div class="mood-icon">⚡</div>
+                    <h3>Energetic</h3>
+                    <p>High-energy tracks to move to</p>
+                </div>
+                <div class="mood-card" data-mood="relaxed">
+                    <div class="mood-icon">😌</div>
+                    <h3>Relaxed</h3>
+                    <p>Calm and soothing melodies</p>
+                </div>
+                <div class="mood-card" data-mood="focus">
+                    <div class="mood-icon">🎯</div>
+                    <h3>Focused</h3>
+                    <p>Music to help you concentrate</p>
+                </div>
+                <div class="mood-card" data-mood="love">
+                    <div class="mood-icon">❤️</div>
+                    <h3>Romantic</h3>
+                    <p>Love songs and intimate ballads</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="player-section">
+            <div class="player-header">
+                <h2>Now Playing</h2>
+                <button class="mood-data-btn" id="moodDataBtn">
+                    <i class="fas fa-chart-bar"></i>
+                    Mood Data
+                </button>
+            </div>
+            
+            <div class="playlist-info">
+                <img src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Happy Vibes Playlist" class="playlist-cover">
+                <div class="playlist-details">
+                    <h3>Happy Vibes</h3>
+                    <p>Your selected mood: <strong>Happy</strong>. This playlist is filled with upbeat and cheerful songs to match your current mood. Perfect for lifting your spirits and keeping you in a positive state of mind.</p>
+                    <p>45 songs • 2 hours 35 minutes</p>
+                </div>
+            </div>
+            
+            <div class="mood-quote">Happiness is contagious — share it!</div>
+            
+            <div class="spotify-player-container">
+                <iframe class="spotify-player" src="https://open.spotify.com/embed/playlist/37i9dQZF1DXdPec7aLTmlC" frameborder="0" allowtransparency="true" allow="encrypted-media"></iframe>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <p>MoodTunes &copy; 2023 | Secure authentication system implemented</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

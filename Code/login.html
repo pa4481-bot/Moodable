@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Moodable Login</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body class="min-h-screen bg-gradient-to-br from-purple-900 via-indigo-900 to-pink-900 text-white overflow-x-hidden">
+
+    <nav class="glass sticky top-0 z-50 flex justify-between items-center px-6 py-4 backdrop-blur-xl">
+        <div class="flex items-center space-x-3">
+            <div class="w-10 h-10 bg-gradient-to-r from-purple-500 to-pink-500 rounded-full flex items-center justify-center">
+                <i class="fas fa-music text-white text-lg"></i>
+            </div>
+            <h1 class="text-3xl font-extrabold gradient-text">Moodable</h1>
+        </div>
+    </nav>
+
+    <main class="flex-1 flex flex-col items-center justify-center p-6 text-center relative z-10 min-h-screen" style="margin-top: -3%;">
+        <div class="glass p-8 rounded-2xl w-full max-w-md mx-4 transform transition-all duration-300">
+            <div class="text-center mb-8">
+                <div class="w-16 h-16 bg-gradient-to-r from-pink-500 to-purple-500 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <i class="fas fa-sign-in-alt text-white text-2xl"></i>
+                </div>
+                <h2 class="text-3xl font-bold gradient-text">Welcome Back</h2>
+                <p class="text-gray-300 mt-2">Sign in to continue your musical journey</p>
+            </div>
+            
+            <form id="loginForm" class="space-y-6">
+                <div class="space-y-2">
+                    <label class="text-sm font-medium text-gray-300">Email</label>
+                    <input type="email" name="email" placeholder="Enter your email" required 
+                           class="w-full p-4 rounded-xl bg-white/10 border border-white/20 text-white placeholder-white/70 focus:outline-none focus:border-pink-500 focus:bg-white/15 transition-all text-lg">
+                </div>
+                <div class="space-y-2">
+                    <label class="text-sm font-medium text-gray-300">Password</label>
+                    <input type="password" name="password" placeholder="Enter your password" required 
+                           class="w-full p-4 rounded-xl bg-white/10 border border-white/20 text-white placeholder-white/70 focus:outline-none focus:border-pink-500 focus:bg-white/15 transition-all text-lg">
+                </div>
+                <button type="submit" class="w-full p-4 rounded-xl bg-gradient-to-r from-pink-600 to-pink-700 hover:from-pink-700 hover:to-pink-800 text-white font-semibold transition-all duration-300 hover:scale-105 shadow-lg text-lg">
+                    <i class="fas fa-sign-in-alt mr-2"></i>Sign In
+                </button>
+            </form>
+
+            <div class="mt-6 text-center">
+                <p class="text-gray-400">Don't have an account? 
+                    <a href="signup.html" class="text-pink-400 hover:text-pink-300 transition-colors font-semibold">Sign up</a>
+                </p>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        document.getElementById('loginForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const formData = new FormData(e.target);
+            const loginData = {
+                email: formData.get('email'),
+                password: formData.get('password')
+            };
+
+            try {
+                const response = await fetch('http://localhost:3000/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(loginData)
+                });
+
+                const result = await response.json();
+
+                if (result.success) {
+                    alert('Welcome, ' + result.username + '!');
+                    window.location.href = 'index.html';
+                } else {
+                    alert(result.message);
+                }
+            } catch (err) {
+                console.error('Login error:', err);
+                alert('An unexpected error occurred during login.');
+            }
+        });
+    </script>
+
+    <style>
+        .glass {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .gradient-text {
+            background: linear-gradient(45deg, #8b5cf6, #ec4899, #06b6d4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+    </style>
+</body>
+</html>

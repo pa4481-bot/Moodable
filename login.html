@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Moodable Login</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+   <link rel="icon" type="image/x-icon" href="logo.png">
+  <style>
+    :root {
+      --primary: #1DB954;
+      --primary-dark: #1aa34a;
+      --dark: #121212;
+      --light-dark: #181818;
+      --lighter-dark: #282828;
+      --text: #FFFFFF;
+      --text-secondary: #B3B3B3;
+      --error: #e74c3c;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      background-color: var(--dark);
+      color: var(--text);
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      overflow-x: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .glass {
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .gradient-text {
+      background: linear-gradient(45deg, var(--primary), #1aa34a, #17a852);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* Navigation */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 1.5rem;
+      background-color: rgba(18, 18, 18, 0.9);
+      border-bottom: 1px solid var(--lighter-dark);
+    }
+
+    .nav-content {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .logo-container {
+      width: 2.5rem;
+      height: 2.5rem;
+      background: linear-gradient(to right, var(--primary), var(--primary-dark));
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .logo-icon {
+      color: white;
+      font-size: 1.125rem;
+    }
+
+    .logo-text {
+      font-size: 1.875rem;
+      font-weight: 800;
+    }
+
+    /* Main Content */
+    main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      text-align: center;
+      position: relative;
+      z-index: 10;
+    }
+
+    .login-container {
+      padding: 2.5rem;
+      border-radius: 0.5rem;
+      width: 100%;
+      max-width: 28rem;
+      margin: 0 1rem;
+      transition: all 0.3s;
+      background-color: var(--light-dark);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+      border: 1px solid var(--lighter-dark);
+    }
+
+    .login-header {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    .login-icon-container {
+      width: 4rem;
+      height: 4rem;
+      background: linear-gradient(to right, var(--primary), var(--primary-dark));
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1rem;
+    }
+
+    .login-icon {
+      color: white;
+      font-size: 1.5rem;
+    }
+
+    .login-title {
+      font-size: 1.875rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    .login-subtitle {
+      color: var(--text-secondary);
+      margin-top: 0.5rem;
+    }
+
+    /* Form Styles */
+    .login-form {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .form-label {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      text-align: left;
+    }
+
+    .form-input {
+      width: 100%;
+      padding: 1rem;
+      border-radius: 0.25rem;
+      background-color: var(--lighter-dark);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: white;
+      font-size: 1rem;
+      transition: all 0.2s;
+    }
+
+    .form-input::placeholder {
+      color: rgba(255, 255, 255, 0.5);
+    }
+
+    .form-input:focus {
+      outline: none;
+      border-color: var(--primary);
+      background-color: rgba(40, 40, 40, 0.8);
+    }
+
+    .submit-button {
+      width: 100%;
+      padding: 1rem;
+      border-radius: 2rem;
+      background-color: var(--primary);
+      color: white;
+      font-weight: 600;
+      font-size: 1rem;
+      border: none;
+      cursor: pointer;
+      transition: all 0.3s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .submit-button:hover {
+      background-color: var(--primary-dark);
+      transform: scale(1.02);
+    }
+
+    .button-icon {
+      margin-right: 0.5rem;
+    }
+
+    /* Signup Link */
+    .signup-section {
+      margin-top: 1.5rem;
+      text-align: center;
+    }
+
+    .signup-text {
+      color: var(--text-secondary);
+    }
+
+    .signup-link {
+      color: var(--primary);
+      font-weight: 600;
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    .signup-link:hover {
+      color: var(--primary-dark);
+      text-decoration: underline;
+    }
+
+    /* Footer */
+    footer {
+      padding: 1.5rem;
+      text-align: center;
+      color: var(--text-secondary);
+      font-size: 0.875rem;
+      background-color: var(--light-dark);
+      border-top: 1px solid var(--lighter-dark);
+    }
+
+    /* Responsive Design */
+    @media (max-width: 640px) {
+      .login-container {
+        padding: 1.5rem;
+      }
+      
+      .logo-text {
+        font-size: 1.5rem;
+      }
+      
+      .login-title {
+        font-size: 1.5rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <nav>
+    <div class="nav-content">
+      <div class="logo-container">
+        <i class="fas fa-music logo-icon"></i>
+      </div>
+      <h1 class="logo-text gradient-text">Moodable</h1>
+    </div>
+  </nav>
+
+  <main>
+    <div class="login-container">
+      <div class="login-header">
+        <div class="login-icon-container">
+          <i class="fas fa-sign-in-alt login-icon"></i>
+        </div>
+        <h2 class="login-title gradient-text">Welcome Back</h2>
+        <p class="login-subtitle">Log in to continue your musical journey</p>
+      </div>
+
+      <form id="loginForm" class="login-form">
+        <div class="form-group">
+          <label class="form-label">Email</label>
+          <input type="email" name="email" placeholder="Enter your email" required class="form-input">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Password</label>
+          <input type="password" name="password" placeholder="Enter your password" required class="form-input">
+        </div>
+
+        <button type="submit" class="submit-button">
+          <i class="fas fa-sign-in-alt button-icon"></i>Log In
+        </button>
+      </form>
+
+      <div class="signup-section">
+        <p class="signup-text">
+          Don't have an account?
+          <a href="signup.html" class="signup-link">Sign up</a>
+        </p>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <p>&copy; 2023 Moodable. All rights reserved.</p>
+  </footer>
+
+  <script>
+    document.getElementById('loginForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const formData = new FormData(e.target);
+      const loginData = {
+        email: formData.get('email'),
+        password: formData.get('password')
+      };
+
+      try {
+        const response = await fetch('http://localhost:3000/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(loginData)
+        });
+
+        const result = await response.json();
+
+        if (result.success) {
+          alert(result.message);
+          
+          // Store authentication data in localStorage
+          localStorage.setItem('authToken', result.token || 'user-authenticated');
+          localStorage.setItem('username', result.username || loginData.email.split('@')[0]);
+          localStorage.setItem('isLoggedIn', 'true');
+          
+          // Redirect to index.html
+          window.location.href = 'index.html';
+        } else {
+          alert(result.message);
+        }
+      } catch (err) {
+        console.error('Login error:', err);
+        alert('An unexpected error occurred during login.');
+      }
+    });
+  </script>
+</body>
+</html>
