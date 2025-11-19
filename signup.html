@@ -310,37 +310,41 @@
         <p>&copy; 2023 Moodable. All rights reserved.</p>
     </footer>
 
-    <script>
-        document.getElementById('signupForm').addEventListener('submit', async (e) => {
-            e.preventDefault();
+   <script>
+  const API_URL = window.location.hostname.includes('localhost') 
+    ? 'http://localhost:3000' 
+    : 'https://moodable.onrender.com'; // replace with your Render URL
 
-            const formData = new FormData(e.target);
-            const userData = {
-                username: formData.get('username'),
-                email: formData.get('email'),
-                password: formData.get('password')
-            };
+  document.getElementById('signupForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
 
-            try {
-                const response = await fetch('http://localhost:3000/signup', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify(userData)
-                });
+    const formData = new FormData(e.target);
+    const userData = {
+      username: formData.get('username'),
+      email: formData.get('email'),
+      password: formData.get('password')
+    };
 
-                const result = await response.json();
+    try {
+      const response = await fetch(`${API_URL}/signup`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(userData)
+      });
 
-                if (result.success) {
-                    alert(result.message);
-                    window.location.href = 'login.html';
-                } else {
-                    alert(result.message);
-                }
-            } catch (err) {
-                console.error(err);
-                alert('An unexpected error occurred.');
-            }
-        });
-    </script>
+      const result = await response.json();
+
+      if (result.success) {
+        alert(result.message);
+        window.location.href = 'login.html';
+      } else {
+        alert(result.message);
+      }
+    } catch (err) {
+      console.error('Signup error:', err);
+      alert('An unexpected error occurred.');
+    }
+  });
+</script>
 </body>
 </html>
