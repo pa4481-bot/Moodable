@@ -1,14 +1,6 @@
 version: "3.8"
 
 services:
-  mongo:
-    image: mongo:6
-    restart: unless-stopped
-    volumes:
-      - mongo-data:/data/db
-    ports:
-      - "27017:27017"
-
   app:
     build:
       context: .
@@ -16,15 +8,10 @@ services:
     environment:
       - PORT=3000
       - NODE_ENV=production
-      - MONGODB_URI=mongodb://mongo:27017/moodable
-    depends_on:
-      - mongo
+      - MONGODB_URI=${MONGODB_URI}
     ports:
       - "3000:3000"
-    # For dev you may uncomment these volumes to mount local code into container:
+    # Optional during development:
     # volumes:
     #   - ./:/usr/src/app
     #   - /usr/src/app/node_modules
-
-volumes:
-  mongo-data:
